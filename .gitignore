@@ -1,0 +1,21 @@
+# Saved WGU page captures — these hold assessment page HTML; keep them out of git.
+*.html
+# ...except the bookmarklet installer, which is part of the tool.
+!install-bookmarklet.html
+
+# Generated output (may contain your own outlines/notes once you start writing).
+*.org
+*.md
+# ...except this project's own docs.
+!README.md
+
+# Course data that might sit alongside captures while testing.
+*.xlsx
+*.csv
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

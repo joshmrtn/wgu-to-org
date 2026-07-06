@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Install: Save WGU task</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
+  .drag { display: inline-block; padding: 10px 18px; background: #1a5; color: #fff;
+          border-radius: 8px; text-decoration: none; font-weight: 600; cursor: grab; }
+  ol { padding-left: 20px; }
+  code, pre { background: #f4f4f4; border-radius: 4px; }
+  pre { padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  .note { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+  <h1>Install &ldquo;Save WGU task&rdquo;</h1>
+
+  <p>Make sure your <strong>Bookmarks Toolbar</strong> is visible
+     (<code>Ctrl+Shift+B</code>), then <strong>drag the green button below</strong>
+     up onto the toolbar. That's it &mdash; Firefox stores the exact code, so nothing
+     can get mangled by copy/paste.</p>
+
+  <p style="margin: 24px 0;">
+    <a class="drag"
+       href="javascript:(function(){var h=document.querySelector('h1.tasks-page-header__text')||document.querySelector('h1');var n=((h?h.textContent:document.title)||'wgu_dom').replace(/\s+/g,' ').trim().replace(/[\\\/:*?\x22\x3C\x3E\x7C]+/g,' -').replace(/\s+/g,' ').trim()||'wgu_dom';var b=new Blob([document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n+'.html';document.body.appendChild(a);a.click();a.remove();})();"
+    >&#128190; Save WGU task</a>
+  </p>
+
+  <p class="note">Clicking this button here does nothing useful (there's no WGU task on
+    this page) &mdash; it only works once it's on your toolbar and you're on an
+    assessment page.</p>
+
+  <h2>Use it</h2>
+  <ol>
+    <li>Open any WGU assessment page.</li>
+    <li>Click <strong>Save WGU task</strong> on the toolbar.</li>
+    <li>An <code>.html</code> file named after the task lands in Downloads &mdash; the
+        filename follows the page's title, roughly
+        <code>&lt;Course Code&gt; Task &lt;N&gt; - &lt;Task Title&gt;.html</code></li>
+    <li>Convert it: <code>python wgu_to_org.py "&lt;that file&gt;.html"</code></li>
+  </ol>
+
+  <h2 class="note">Fallback (manual paste)</h2>
+  <p class="note">If dragging isn't an option: bookmark any page (<code>Ctrl+D</code> &rarr;
+     Edit), then replace the bookmark's <em>Location/URL</em> with the text below.
+     Paste into the URL field <strong>only</strong> (not a text editor &mdash; editors can
+     turn <code>'</code> into curly quotes and break it).</p>
+  <pre>javascript:(function(){var h=document.querySelector('h1.tasks-page-header__text')||document.querySelector('h1');var n=((h?h.textContent:document.title)||'wgu_dom').replace(/\s+/g,' ').trim().replace(/[\\\/:*?\x22\x3C\x3E\x7C]+/g,' -').replace(/\s+/g,' ').trim()||'wgu_dom';var b=new Blob([document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n+'.html';document.body.appendChild(a);a.click();a.remove();})();</pre>
+</body>
+</html>

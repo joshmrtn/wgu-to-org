@@ -1,0 +1,60 @@
+WGU DOM DOWNLOADER — BOOKMARKLET
+================================
+
+What it does: saves the rendered page as an .html file named after the task's
+own title (from the page <h1>). The filename follows the page's title, roughly:
+    "<Course Code> Task <N> - <Task Title>.html"
+(Any ":" in the title becomes " -" because Windows filenames can't contain a colon.)
+
+--------------------------------------------------------------------------------
+EASIEST INSTALL (Firefox — one time):
+  Open  install-bookmarklet.html  (in this folder) in Firefox and DRAG the green
+  "Save WGU task" button onto your Bookmarks Toolbar. Firefox stores the exact code,
+  so nothing can be mangled by copy/paste. Done.
+
+MANUAL INSTALL (fallback):
+  1. Bookmarks Toolbar visible:  Ctrl+Shift+B
+  2. Bookmark any page (Ctrl+D) > Edit
+  3. Replace the bookmark's Location/URL with the ONE-LINE bookmarklet below.
+     Paste into the URL field ONLY — not a text editor first (editors can turn '
+     straight quotes into curly quotes, which breaks it: "unexpected token").
+
+USE:
+  On any WGU assessment page, click "Save WGU task" in the toolbar.
+  The .html lands in your Downloads folder, named after the task.
+
+--------------------------------------------------------------------------------
+BOOKMARKLET (paste this whole line as the bookmark URL):
+
+javascript:(function(){var h=document.querySelector('h1.tasks-page-header__text')||document.querySelector('h1');var n=((h?h.textContent:document.title)||'wgu_dom').replace(/\s+/g,' ').trim().replace(/[\\\/:*?\x22\x3C\x3E\x7C]+/g,' -').replace(/\s+/g,' ').trim()||'wgu_dom';var b=new Blob([document.documentElement.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n+'.html';document.body.appendChild(a);a.click();a.remove();})();
+
+--------------------------------------------------------------------------------
+Convert the saved page to Org (the .org inherits the same name automatically):
+
+  python wgu_to_org.py "Your Saved Task.html"
+
+Prefer Markdown? Convert the Org with pandoc:
+
+  pandoc -f org -t gfm "Your Saved Task.org" -o "Your Saved Task.md"
+
+--------------------------------------------------------------------------------
+Readable source (same code, for reference / editing):
+
+(function () {
+  var h = document.querySelector('h1.tasks-page-header__text')
+       || document.querySelector('h1');
+  var name = ((h ? h.textContent : document.title) || 'wgu_dom')
+      .replace(/\s+/g, ' ').trim()
+      .replace(/[\\\/:*?\x22\x3C\x3E\x7C]+/g, ' -')  // strip chars Windows forbids in filenames
+                                                     // (\x22=" \x3C=< \x3E=> \x7C=| — kept as
+                                                     //  hex escapes so the code is 100% ASCII
+                                                     //  and safe to paste/drag anywhere)
+      .replace(/\s+/g, ' ').trim() || 'wgu_dom';
+  var blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name + '.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+})();
